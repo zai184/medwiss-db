@@ -1,5 +1,9 @@
 ## [Unreleased] - 2026-11-19 15-47
 ### Added (2026-11-19)
+- **Release date shown next to version.** `/api/v1/version` returns
+  `release_date` (parsed from the topmost dated semver CHANGELOG heading,
+  `[Unreleased]` skipped); the UI header badge renders
+  `MedWiss X.Y.Z · YYYY-MM-DD`.
 - **Rechner favorites sourced from a text file (medlinks pattern).** The 41
   curated deep links no longer live in `ui/src/lib/calculators.ts`; they are
   parsed live from `~/Dokumente/Medizin/md/calculators.txt` (corpus, VPS via

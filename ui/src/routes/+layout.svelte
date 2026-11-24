@@ -7,6 +7,7 @@
 	let { children } = $props();
 
 	let appVersion = $state('');
+	let releaseDate = $state('');
 
 	// Leitlinien page disabled via build-time env flag (VPS deploy; broken there).
 	const leitlinienDisabled = import.meta.env.VITE_DISABLE_LEITLINIEN === '1';
@@ -14,7 +15,10 @@
 	$effect(() => {
 		fetch('/api/v1/version')
 			.then((r) => (r.ok ? r.json() : null))
-			.then((d) => (appVersion = (d?.version ?? '').replace(/^v/, '')))
+			.then((d) => {
+				appVersion = (d?.version ?? '').replace(/^v/, '');
+				releaseDate = d?.release_date ?? '';
+			})
 			.catch(() => {});
 	});
 
@@ -54,7 +58,7 @@
 		<div class="sidebar-header">
 			<div class="logo">
 				<div class="logo-icon">M</div>
-				<span class="logo-text">MedWiss {#if appVersion}<span class="version" title="aus pyproject.toml">{appVersion}</span>{/if}</span>
+				<span class="logo-text">MedWiss {#if appVersion}<span class="version" title="aus pyproject.toml">{appVersion}{#if releaseDate} · {releaseDate}{/if}</span>{/if}</span>
 			</div>
 			<button
 				class="sidebar-toggle"

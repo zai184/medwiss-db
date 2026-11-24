@@ -1,6 +1,7 @@
 """FastAPI application main module."""
 
 import logging
+import re
 import threading
 import tomllib
 from contextlib import asynccontextmanager
@@ -106,10 +107,16 @@ def create_app() -> FastAPI:
 
     @app.get(f"/api/{settings.api_version}/version")
     async def version_info():
-        """Release version (single source: pyproject.toml [project].version)."""
-        pyproject = Path(__file__).resolve().parent.parent / "pyproject.toml"
-        version = tomllib.loads(pyproject.read_text())["project"]["version"]
-        return {"project": "medwiss-db", "version": version}
+        """Release version + date (single sources: pyproject.toml / CHANGELOG.md)."""
+        root = Path(__file__).resolve().parent.parent
+        version = tomllib.loads((root / "pyproject.toml").read_text())["project"]["version"]
+        release_date = None
+        for line in (root / "CHANGELOG.md").read_text().splitlines():
+            m = re.match(r"^## \[(\d+\.\d+\.\d+)\] - (\d{4}-\d{2}-\d{2})", line)
+            if m:
+                release_date = m.group(2)
+                break
+        return {"project": "medwiss-db", "version": version, "release_date": release_date}
 
     return app
 

@@ -71,7 +71,7 @@ if [[ ! -f CHANGELOG.md ]]; then
     printf '# Changelog\n\nAll notable changes are documented here.\n\n## [%s] - %s\n### Added\n- Release %s.\n\n' \
         "$VERSION" "$TODAY" "$VERSION" > CHANGELOG.md
 elif grep -q '^## \[Unreleased\]' CHANGELOG.md; then
-    sed -i "s/^## \[Unreleased\]/## [$VERSION]/" CHANGELOG.md
+    sed -i "s/^## \[Unreleased\]/## [$VERSION] - $TODAY/" CHANGELOG.md
 else
     sed -i "1a\\
 \\
@@ -88,7 +88,7 @@ git add -A
 git commit -m "release: $TAG"
 
 # 3. Annotated tag + push with tags.
-git tag -a "$TAG" -m "Release $TAG — see CHANGELOG.md"
+git tag -a "$TAG" -m "Release $TAG — $TODAY — see CHANGELOG.md"
 git push origin HEAD --follow-tags 2>/dev/null || git push backup HEAD --follow-tags
 
-echo "Released $TAG"
+echo "Released $TAG ($TODAY)"
