@@ -74,7 +74,7 @@ def _chat(
     """Run one chat completion: primary llamaserver (9B), fallback OpenRouter.
 
     Fallback model: DeepSeek V4 Flash via OpenRouter
-    (deepseek/deepseek-v4-flash). Returns (content, model_id). Connect/timeout
+    (deepseek/deepseek-v4.1-flash-1017). Returns (content, model_id). Connect/timeout
     failures move down the chain; HTTP error statuses and malformed responses
     raise immediately.
     """

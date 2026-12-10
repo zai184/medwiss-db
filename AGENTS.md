@@ -630,8 +630,8 @@ unused `users` table.
 | `DATABASE_URL` | postgresql://... | PostgreSQL connection |
 | `LLAMASERVER_API_KEY` | (empty) | Auth key sent as `Authorization: Bearer` to Llamaserver (embeddings, summarize) |
 | `LLAMASERVER_URL` | http://localhost:8080 | Llamaserver endpoint |
-| `OPENROUTER_DEFAULT_MODEL` | deepseek/deepseek-v4-flash | Default cloud chat model for summarize when none is passed. |
-| `OPENROUTER_FALLBACK_MODEL` | deepseek/deepseek-v4-flash | Fallback chat model for chunk RAG + summarize when Llamaserver is unreachable (provider: OpenRouter). |
+| `OPENROUTER_DEFAULT_MODEL` | deepseek/deepseek-v4.1-flash-1017 | Default cloud chat model for summarize when none is passed. |
+| `OPENROUTER_FALLBACK_MODEL` | deepseek/deepseek-v4.1-flash-1017 | Fallback chat model for chunk RAG + summarize when Llamaserver is unreachable (provider: OpenRouter). |
 | `FILE_WRITEBACK_ENABLED` | false | When true, editing a text entry writes the source file (atomic, optimistic hash lock, hash re-stamped — no re-ingest). Off = DB-only edits. |
 | `CHUNK_SEARCH_MODE` | embed | `embed` = sidecar vectors (local). `keyword` = tsvector over `chunks.search_vector` (VPS). |
 | `API_VERSION` | v1 | API prefix segment — routes mount at `/api/{API_VERSION}` |

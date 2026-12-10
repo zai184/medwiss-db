@@ -52,7 +52,7 @@ class TestChatFallback:
         content, model = rag._chat(MESSAGES)
         assert "openrouter.ai" in content
         assert model == settings.openrouter_fallback_model
-        assert model == "deepseek/deepseek-v4-flash"
+        assert model == "deepseek/deepseek-v4.1-flash-1017"
 
     def test_raises_when_no_fallback_configured(self, monkeypatch):
         from search import rag

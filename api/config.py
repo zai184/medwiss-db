@@ -42,8 +42,8 @@ class Settings(BaseSettings):
     llamaserver_url: str = "http://localhost:8080"
     llamaserver_api_key: str = ""
     openrouter_api_key: str = ""
-    openrouter_default_model: str = "deepseek/deepseek-v4-flash"
-    openrouter_fallback_model: str = "deepseek/deepseek-v4-flash"
+    openrouter_default_model: str = "deepseek/deepseek-v4.1-flash-1017"
+    openrouter_fallback_model: str = "deepseek/deepseek-v4.1-flash-1017"
 
     # On-demand OCR (image/PDF) — used ONLY by the summarize flow, never at
     # ingest. OCR_BACKENDS is an ordered, comma-separated list of backend
