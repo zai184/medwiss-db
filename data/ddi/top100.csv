@@ -1,0 +1,103 @@
+# Coverage target: the 100 drug entries of "Die Top 100 Medikamente" (2019),
+# each expanded to representative INNs that DDInter knows.
+# Format: label|inn1,inn2,...  (a label resolves when any INN is in DDInter)
+Acetylsalicylsäure (ASS)|Acetylsalicylic acid
+Adenosin|Adenosine
+ADP-Rezeptor-Hemmer|Clopidogrel,Prasugrel,Ticagrelor
+Adrenalin (Epinephrin)|Epinephrine
+Aldosteronantagonisten|Spironolactone,Eplerenone
+Allopurinol – Febuxostat|Allopurinol,Febuxostat
+Aminoglykoside|Gentamicin,Amikacin,Tobramycin
+Aminopenicilline|Amoxicillin,Ampicillin
+Aminosalicylate|Mesalazine,Sulfasalazine
+Amiodaron|Amiodarone
+ACE-Hemmer|Ramipril,Enalapril,Lisinopril
+Angiotensin-Rezeptorblocker|Losartan,Valsartan,Irbesartan,Telmisartan,Olmesartan
+Antiarrhythmika|Amiodarone,Flecainide,Propafenone
+Anticholinergika, Bronchodilatatoren|Ipratropium,Tiotropium
+Anticholinergika, kardiovaskulär/GI|Atropine
+Anticholinergika, urogenital|Oxybutynin,Tolterodine
+Antidepressiva SSRI|Fluoxetine,Sertraline,Citalopram,Escitalopram,Paroxetine
+Antidepressiva trizyklisch|Amitriptyline,Nortriptyline,Imipramine
+Antidepressiva Venlafaxin/Mirtazapin|Venlafaxine,Mirtazapine
+Antiemetika D2|Metoclopramide
+Antiemetika H1|Diphenhydramine,Promethazine
+Antiemetika 5-HT3|Ondansetron,Granisetron
+Antihistaminika H1|Cetirizine,Loratadine,Diphenhydramine
+Antimykotika Azole|Fluconazole,Itraconazole,Voriconazole
+Antimykotika Echinocandine/Amphotericin B|Caspofungin,Amphotericin B
+Antipsychotika atypisch|Risperidone,Olanzapine,Quetiapine,Aripiprazole
+Antipsychotika niedrig-potent|Chlorpromazine,Levomepromazine
+Antipsychotika hochpotent|Haloperidol,Fluphenazine
+Azathioprin|Azathioprine
+Benzodiazepine|Diazepam,Lorazepam,Midazolam
+Bisphosphonate/Denosumab|Zoledronic acid,Alendronic acid,Denosumab
+alpha-Blocker|Doxazosin,Tamsulosin,Prazosin
+beta-Blocker|Metoprolol,Bisoprolol,Carvedilol
+Calcium/Vitamin D|Calcium carbonate,Cholecalciferol
+Calciumkanalblocker|Amlodipine,Verapamil,Diltiazem
+Carbamazepin|Carbamazepine
+Carbapeneme|Meropenem,Imipenem
+Cephalosporine I|Cefazolin,Cefuroxime
+Cephalosporine II|Ceftriaxone,Cefotaxime,Cefepime,Ceftazidime
+Chinolone|Ciprofloxacin,Levofloxacin,Moxifloxacin
+Cotrimoxazol|Trimethoprim,Sulfamethoxazole
+DPP-4-Inhibitoren|Sitagliptin,Linagliptin
+DOAK|Apixaban,Rivaroxaban,Edoxaban
+Diuretika Thiazide|Hydrochlorothiazide
+Dopaminerge Parkinson-Medikamente|Levodopa,Pramipexole,Ropinirole
+Eisen|Iron,Ferrous sulfate anhydrous,Iron sucrose
+Fibrinolytika|Alteplase,Tenecteplase
+Fosfomycin|Fosfomycin
+Gabapentin/Pregabalin|Gabapentin,Pregabalin
+Glukokortikoide inhalativ|Budesonide,Fluticasone
+Glukokortikoide systemisch|Prednisolone,Dexamethasone
+Glukokortikoide topisch|Hydrocortisone,Betamethasone
+Glykopeptid-Antibiotika|Vancomycin
+Heparine/Fondaparinux|Heparin,Enoxaparin,Fondaparinux
+Herzglykoside|Digoxin
+Insulin|Insulin human,Insulin glargine,Insulin aspart (aspart)
+Kalium|Potassium chloride
+Lamotrigin|Lamotrigine
+Laxantien osmotisch|Lactulose
+Laxantien stimulativ|Bisacodyl
+Leukotrienrezeptor-Antagonisten|Montelukast
+Levetiracetam|Levetiracetam
+Lidocain|Lidocaine
+Lincosamide|Clindamycin
+Magnesium|Magnesium sulfate
+Makrolide|Clarithromycin,Azithromycin,Erythromycin
+Metamizol|Metamizole
+Metformin|Metformin
+Methotrexat|Methotrexate
+Metronidazol|Metronidazole
+Motilitätshemmer|Loperamide
+SGLT-2-Inhibitoren|Dapagliflozin,Empagliflozin
+NSAR|Ibuprofen,Diclofenac,Naproxen
+Nitrate|Nitroglycerin,Isosorbide dinitrate,Isosorbide mononitrate
+Nitrofurantoin|Nitrofurantoin
+Noradrenalin|Norepinephrine
+Opioide Partialagonisten/Antagonisten|Buprenorphine,Naloxone
+Opioide schwach|Tramadol,Codeine
+Opioide stark|Morphine,Oxycodone,Fentanyl
+Paracetamol|Acetaminophen
+Penicillin G/V|Benzylpenicillin,Phenoxymethylpenicillin
+Flucloxacillin|Flucloxacillin
+Phosphodiesterase-Typ-5-Hemmer|Sildenafil,Tadalafil
+Piperacillin/Tazobactam|Piperacillin,Tazobactam
+Protonenpumpeninhibitoren|Omeprazole,Pantoprazole,Esomeprazole
+5alpha-Reduktase-Inhibitoren|Finasteride
+H2-Rezeptor-Antagonisten|Ranitidine,Famotidine
+Sauerstoff|Oxygen
+Schilddrüsenhormone|Levothyroxine
+Schleifendiuretika|Furosemide
+Serotonin 5-HT1-Agonisten|Sumatriptan
+Statine|Atorvastatin,Simvastatin,Rosuvastatin
+beta2-Sympathomimetika|Salbutamol,Formoterol
+Tetracycline|Doxycycline,Tetracycline
+Tranexamsäure|Tranexamic acid
+Valproinsäure|Valproic acid
+Virostatika|Acyclovir,Oseltamivir
+Vitamine|Vitamin A,Vitamin D,Vitamin E
+Vitamin-K-Antagonisten|Warfarin
+Z-Substanzen|Zopiclone,Zolpidem

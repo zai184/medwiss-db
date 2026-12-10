@@ -7,6 +7,7 @@
 | Script | Purpose | Key Pattern |
 |--------|---------|-------------|
 | `import_files_as_links.py` | Fast link-only import (no OCR) | Direct DB access via `SessionLocal`; skips existing by `source_path`; maps folder names to categories |
+| `ddi.py` | Offline drug–drug interaction lookup (DDInter 2.0 + BASG aliases) | Stdlib only; `build` downloads/validates sources into `data/ddi/interactions.sqlite` (gitignored) with sha256 provenance; `check` is the API's data source |
 | `test_*.py` | Manual integration tests | Not pytest. Run directly with `python scripts/test_*.py`. Use `get_db_context()` context manager |
 | `gen-api.sh` / `export_openapi.py` | Dump FastAPI OpenAPI → `contracts/api/openapi.json` + `ui/src/lib/api-types.d.ts` | Exception: imports `api.main:app`. Run after Pydantic / route shape changes, same commit |
 

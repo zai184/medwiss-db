@@ -1019,6 +1019,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/interactions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Interactions
+         * @description Look up pair interactions for the given drugs; unknown names are returned.
+         */
+        get: operations["get_interactions_api_v1_interactions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -1048,7 +1068,7 @@ export interface paths {
         };
         /**
          * Version Info
-         * @description Release version (single source: pyproject.toml [project].version).
+         * @description Release version + date (single sources: pyproject.toml / CHANGELOG.md).
          */
         get: operations["version_info_api_v1_version_get"];
         put?: never;
@@ -1534,6 +1554,29 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** InteractionOut */
+        InteractionOut: {
+            /** A */
+            a: string;
+            /** B */
+            b: string;
+            /** Level */
+            level: string;
+            /** Level De */
+            level_de: string;
+        };
+        /** InteractionResponse */
+        InteractionResponse: {
+            /** Interactions */
+            interactions: components["schemas"]["InteractionOut"][];
+            /** Unresolved */
+            unresolved: string[];
+            /**
+             * Source
+             * @default DDInter 2.0 (CC BY-NC-SA 4.0)
+             */
+            source: string;
         };
         /**
          * KnowledgeEntrySummary
@@ -4271,6 +4314,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PubmedSearchResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_interactions_api_v1_interactions_get: {
+        parameters: {
+            query: {
+                /** @description Comma-separated drug names (brand or INN) */
+                drugs: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InteractionResponse"];
                 };
             };
             /** @description Validation Error */

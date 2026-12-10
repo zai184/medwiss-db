@@ -648,3 +648,24 @@ export const pubmedApi = {
     return resp.data;
   },
 };
+
+// Interactions API (offline DDInter 2.0 dataset, built by scripts/ddi.py)
+export interface InteractionOut {
+  a: string;
+  b: string;
+  level: 'Major' | 'Moderate' | 'Minor' | 'Unknown';
+  level_de: string;
+}
+
+export interface InteractionsResponse {
+  interactions: InteractionOut[];
+  unresolved: string[];
+  source: string;
+}
+
+export const interactionsApi = {
+  check: async (drugs: string[]): Promise<InteractionsResponse> => {
+    const resp = await apiClient.get('/interactions', { params: { drugs: drugs.join(',') } });
+    return resp.data;
+  },
+};

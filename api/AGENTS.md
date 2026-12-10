@@ -25,6 +25,7 @@ api/
     ├── admin.py         # /admin/classify-from-filename (regex classification)
     ├── icd11.py         # /icd11/token (WHO OAuth2 proxy)
     ├── references.py    # /references + /calculators (live medlinks.txt + calculators.txt parse)
+    ├── interactions.py # /interactions (offline DDInter 2.0 SQLite + BASG brand aliases)
     └── pubmed.py        # /pubmed/search
 ```
 

@@ -3090,6 +3090,51 @@
         }
       }
     },
+    "/api/v1/interactions": {
+      "get": {
+        "tags": [
+          "interactions"
+        ],
+        "summary": "Get Interactions",
+        "description": "Look up pair interactions for the given drugs; unknown names are returned.",
+        "operationId": "get_interactions_api_v1_interactions_get",
+        "parameters": [
+          {
+            "name": "drugs",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated drug names (brand or INN)",
+              "title": "Drugs"
+            },
+            "description": "Comma-separated drug names (brand or INN)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InteractionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "summary": "Health Check",
@@ -3110,7 +3155,7 @@
     "/api/v1/version": {
       "get": {
         "summary": "Version Info",
-        "description": "Release version (single source: pyproject.toml [project].version).",
+        "description": "Release version + date (single sources: pyproject.toml / CHANGELOG.md).",
         "operationId": "version_info_api_v1_version_get",
         "responses": {
           "200": {
@@ -4344,6 +4389,63 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "InteractionOut": {
+        "properties": {
+          "a": {
+            "type": "string",
+            "title": "A"
+          },
+          "b": {
+            "type": "string",
+            "title": "B"
+          },
+          "level": {
+            "type": "string",
+            "title": "Level"
+          },
+          "level_de": {
+            "type": "string",
+            "title": "Level De"
+          }
+        },
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "level",
+          "level_de"
+        ],
+        "title": "InteractionOut"
+      },
+      "InteractionResponse": {
+        "properties": {
+          "interactions": {
+            "items": {
+              "$ref": "#/components/schemas/InteractionOut"
+            },
+            "type": "array",
+            "title": "Interactions"
+          },
+          "unresolved": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unresolved"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source",
+            "default": "DDInter 2.0 (CC BY-NC-SA 4.0)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "interactions",
+          "unresolved"
+        ],
+        "title": "InteractionResponse"
       },
       "KnowledgeEntrySummary": {
         "properties": {

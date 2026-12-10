@@ -1,4 +1,28 @@
 ## [Unreleased] - 2026-11-19 15-47
+### Added (2026-12-10 15-40)
+- **Offline drug–drug interaction checker (DDInter 2.0 + BASG aliases).**
+  New `scripts/ddi.py` (`build` / `check` / `coverage`): downloads the 14
+  DDInter 2.0 ATC-class CSVs (header/size validation, sha256 + version +
+  fetched_at in a `meta` table), dedupes sorted pairs into
+  `data/ddi/interactions.sqlite` (gitignored; 1,971 drugs, 234,981 pairs), and
+  loads Austrian brand aliases from the BASG register export (public API token
+  read from the MiA SPA bundle; 17,299 brand→INN rows, including the bare
+  brand with dose/form suffix stripped: `Aspirin 500 mg Kautabletten` →
+  `Aspirin`, `Voltaren` → Diclofenac). Four severity levels
+  incl. `Unknown` (~30% of rows) rendered as "Unbekannt (nicht als sicher
+  werten)". German-substance→English-INN resolution: exact match → curated
+  `data/ddi/inn_synonyms.csv` → salt-strip / trailing-"e" / umlaut heuristics
+  (paren-aware substance splitting). Coverage gate `data/ddi/top100.csv`
+  (book *Die Top 100 Medikamente* expanded to INNs): 98/100 resolve
+  (Metamizol, Flucloxacillin absent from DDInter). `check --drugs Xarelto
+  Ibuprofen` → Major; unknown names exit 2. New `GET
+  /api/v1/interactions?drugs=a,b,c` (loaded in-memory on first call; 503 when
+  the SQLite was not built) and the `/interaktionen` UI route (nav "Referenz",
+  disclaimer included). Deploy ships the SQLite via the existing `data/`
+  rsync and excludes the raw CSVs. Contract regenerated
+  (`./scripts/gen-api.sh`). Verified: build + coverage + check (Major /
+  Unknown / UNKNOWN exit 2), endpoint via direct call, `bun run check` 0
+  errors. LOC +836 (98,800 total).
 ### Added (2026-11-19)
 - **Release date shown next to version.** `/api/v1/version` returns
   `release_date` (parsed from the topmost dated semver CHANGELOG heading,

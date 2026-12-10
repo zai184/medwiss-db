@@ -1,0 +1,29 @@
+# German register substance -> DDInter English INN. Only entries where the
+# deterministic salt-strip / trailing-"e" heuristics in scripts/ddi.py fail.
+# Format: german|english   (# = comment)
+Dimethylfumarat|Dimethyl fumarate
+Paracetamol|Acetaminophen
+Adrenalin|Epinephrine
+Noradrenalin|Norepinephrine
+Aciclovir|Acyclovir
+Acetylsalicylsäure|Acetylsalicylic acid
+Glyceryltrinitrat|Nitroglycerin
+Valproinsäure|Valproic acid
+Tranexamsäure|Tranexamic acid
+Alendronsäure|Alendronic acid
+Zoledronsäure|Zoledronic acid
+Natriumchlorid|Sodium chloride
+Kaliumchlorid|Potassium chloride
+Natriumhydrogencarbonat|Sodium bicarbonate
+Kaliumclavulanat|Clavulanic acid
+Folsäure|Folic acid
+Eisen(II)-sulfat|Ferrous sulfate anhydrous
+Eisengluconat|Ferrous gluconate
+Glucose|Dextrose, unspecified form
+Insulin|Insulin human
+Magnesiumoxid|Magnesium oxide
+Calciumcarbonat|Calcium carbonate
+Calciumcitrat|Calcium citrate
+Vitamin D3|Cholecalciferol
+Sauerstoff|Oxygen
+L-Thyroxin|Levothyroxine

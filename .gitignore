@@ -256,3 +256,8 @@ docs/audits/
 .cursor/
 .opencode/
 .pi/
+
+# DDI dataset: derive with `scripts/ddi.py build`. aliases.csv + ATTRIBUTION.md are tracked.
+data/ddi/ddinter_*.csv
+data/ddi/basg_*.csv
+data/ddi/*.sqlite

@@ -11,7 +11,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.config import settings
-from api.routers import entries, search, classifications, stats, pipeline, files, summarize, sources, admin, icd11, references, pubmed
+from api.routers import entries, search, classifications, stats, pipeline, files, summarize, sources, admin, icd11, references, pubmed, interactions
 
 logging.basicConfig(
     level=logging.INFO,
@@ -99,6 +99,7 @@ def create_app() -> FastAPI:
     app.include_router(icd11.router, prefix=f"/api/{settings.api_version}")
     app.include_router(references.router, prefix=f"/api/{settings.api_version}")
     app.include_router(pubmed.router, prefix=f"/api/{settings.api_version}")
+    app.include_router(interactions.router, prefix=f"/api/{settings.api_version}")
 
     @app.get("/health")
     async def health_check():

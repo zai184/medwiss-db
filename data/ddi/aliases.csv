@@ -1,0 +1,7 @@
+# Curated brand -> INN overrides. The BASG register export already supplies
+# Austrian brand aliases at build time; this file is for manual corrections
+# and for brands missing from the register. Format: brand|inn
+Xarelto|Rivaroxaban
+Eliquis|Apixaban
+Lixiana|Edoxaban
+Aspirin|Acetylsalicylic acid

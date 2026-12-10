@@ -1,7 +1,7 @@
 <script lang="ts">
 	import '../app.css';
 	import { page } from '$app/stores';
-	import { Home, Search, PlusCircle, Shield, Library, FileText, PanelLeftClose, PanelLeftOpen, BookOpen, Link, Newspaper, Calculator, Siren } from 'lucide-svelte';
+	import { Home, Search, PlusCircle, Shield, Library, FileText, PanelLeftClose, PanelLeftOpen, BookOpen, Link, Newspaper, Calculator, Siren, Pill } from 'lucide-svelte';
 	import EntryViewerOverlay from '$lib/components/EntryViewerOverlay.svelte';
 
 	let { children } = $props();
@@ -121,6 +121,10 @@
 		<a href="/notfall" class="nav-item" class:active={$page.url.pathname.startsWith('/notfall')}>
 			<Siren size={18} />
 			<span>Notfall</span>
+		</a>
+		<a href="/interaktionen" class="nav-item" class:active={$page.url.pathname.startsWith('/interaktionen')}>
+			<Pill size={18} />
+			<span>Interaktionen</span>
 		</a>
 		</div>
 
