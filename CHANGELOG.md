@@ -23,6 +23,18 @@
   (`./scripts/gen-api.sh`). Verified: build + coverage + check (Major /
   Unknown / UNKNOWN exit 2), endpoint via direct call, `bun run check` 0
   errors. LOC +836 (98,800 total).
+### Fixed (2026-12-10 16-25)
+- **`/api/v1/version` returned 500 on the VPS** - `CHANGELOG.md` was never
+  shipped by `scripts/deploy-vps.sh`, so `read_text()` raised
+  `FileNotFoundError`; the endpoint now tolerates a missing changelog and the
+  deploy ships `CHANGELOG.md` next to `pyproject.toml`/`uv.lock`.
+### Changed (2026-11-30)
+- **OpenRouter DeepSeek model pinned to `deepseek/deepseek-v4.1-flash-1017`**
+  (supersedes `deepseek/deepseek-v4-flash`): `openrouter_default_model` and
+  `openrouter_fallback_model` defaults (`api/config.py`), docs, and the
+  fallback regression test. Affects summarize (no explicit model) and the
+  chunk-RAG fallback when Llamaserver is unreachable.
+
 ### Added (2026-11-19)
 - **Release date shown next to version.** `/api/v1/version` returns
   `release_date` (parsed from the topmost dated semver CHANGELOG heading,

@@ -112,11 +112,13 @@ def create_app() -> FastAPI:
         root = Path(__file__).resolve().parent.parent
         version = tomllib.loads((root / "pyproject.toml").read_text())["project"]["version"]
         release_date = None
-        for line in (root / "CHANGELOG.md").read_text().splitlines():
-            m = re.match(r"^## \[(\d+\.\d+\.\d+)\] - (\d{4}-\d{2}-\d{2})", line)
-            if m:
-                release_date = m.group(2)
-                break
+        changelog = root / "CHANGELOG.md"
+        if changelog.exists():
+            for line in changelog.read_text().splitlines():
+                m = re.match(r"^## \[(\d+\.\d+\.\d+)\] - (\d{4}-\d{2}-\d{2})", line)
+                if m:
+                    release_date = m.group(2)
+                    break
         return {"project": "medwiss-db", "version": version, "release_date": release_date}
 
     return app

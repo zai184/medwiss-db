@@ -36,7 +36,7 @@ rsync -a $DRY -e "$RSH" --rsync-path="$RP" --exclude '__pycache__' "$APP/pipelin
 rsync -a $DRY -e "$RSH" --rsync-path="$RP" --exclude '__pycache__' "$APP/config/"   "$DEST/config/"
 rsync -a $DRY -e "$RSH" --rsync-path="$RP" --exclude '__pycache__' "$APP/database/" "$DEST/database/"
 rsync -a $DRY -e "$RSH" --rsync-path="$RP" --exclude 'ddi/ddinter_*.csv' --exclude 'ddi/basg_*.csv' "$APP/data/" "$DEST/data/"
-rsync -a $DRY -e "$RSH" --rsync-path="$RP" "$APP/pyproject.toml" "$APP/uv.lock" "$DEST"
+rsync -a $DRY -e "$RSH" --rsync-path="$RP" "$APP/pyproject.toml" "$APP/uv.lock" "$APP/CHANGELOG.md" "$DEST"
 
 # New or removed Python deps: frozen sync against the lock we just copied.
 # Side effects after the rsynces stay dry-run-gated: --dry-run must not write
