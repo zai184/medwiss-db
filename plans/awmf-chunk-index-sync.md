@@ -15,7 +15,7 @@ Status: draft. Author: agent, for Boss review. Date: 2026-11-30.
   `~/Dokumente/Medizin/KI/scripts/AWMF_Leitlinien dl/manifest_awmf.json` (gid → class, title,
   `validUntil`, `releaseType`, pdfs). Superseded files carry `-abgelaufen` in the name and are
   **not** in the manifest.
-- **Index artifacts**: `~/Projekte/embeddings/Leitlinien/data/` — `chunks.jsonl` (594,079),
+- **Index artifacts**: `/mnt/data/bin/embeddings/Leitlinien/data/` — `chunks.jsonl` (594,079),
   `vectors.f32` (594,079 × 2048 fp32, L2), `vector_ids.jsonl`, `meta.sqlite` (`pdfs` 1,886 rows,
   `chunks`), `index.faiss`; all dated 2026-08-24/25.
 - **Drift** (measured against today's manifest):
@@ -95,7 +95,7 @@ the 318-document catch-up (~100k chunks at 315 chunks/doc).
 **Verify:** migration up/down on the local DB; `SELECT count(DISTINCT filename)` == row count;
 `pg_dump --schema-only` diff shows only the new column/index.
 
-### S2 — Incremental builder (`~/Projekte/embeddings/Leitlinien/src/sync.py`, ~1 day)
+### S2 — Incremental builder (`/mnt/data/bin/embeddings/Leitlinien/src/sync.py`, ~1 day)
 
 One command, four states per document: new → extract+chunk+embed+append; changed hash → replace;
 path-only → update paths; gone from manifest → tombstone. Options `--dry-run`, `--limit N`,

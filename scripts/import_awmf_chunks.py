@@ -8,7 +8,7 @@ no re-embedding happens here.
 
 Usage:
     python -m scripts.import_awmf_chunks                    # LEITLINIEN_DATA autodetect
-    python -m scripts.import_awmf_chunks --data ~/Projekte/embeddings/Leitlinien/data
+    python -m scripts.import_awmf_chunks --data /mnt/data/bin/embeddings/Leitlinien/data
     python -m scripts.import_awmf_chunks --truncate         # wipe chunks/awmf_documents first
 
 Verification after load:
@@ -35,7 +35,7 @@ from database.models import AWMADocument, Chunk
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_DATA = Path.home() / "Projekte/embeddings/Leitlinien/data"
+DEFAULT_DATA = Path("/mnt/data/bin/embeddings/Leitlinien/data")
 CHUNK_BATCH = 2000
 
 

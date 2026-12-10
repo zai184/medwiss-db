@@ -1,4 +1,11 @@
 ## [Unreleased] - 2026-11-19 15-47
+### Changed (2026-12-10 18-50)
+- **AWMF chunk source moved off `/home`.** `~/Projekte/embeddings` (12 GB, mostly
+  `Leitlinien/data`: `chunks.jsonl`, `vectors.f32`, `index.faiss`, `meta.sqlite`) is now
+  `/mnt/data/bin/embeddings`; `/home` free space 17 GB → 28 GB. `scripts/import_awmf_chunks.py`
+  default `--data` and the AWMF plan docs point at the new path. Nothing else referenced it:
+  `api/`, `pipeline/`, `config/`, `.env`, and systemd units were clean.
+
 ### Added (2026-12-10 15-40)
 - **Offline drug–drug interaction checker (DDInter 2.0 + BASG aliases).**
   New `scripts/ddi.py` (`build` / `check` / `coverage`): downloads the 14

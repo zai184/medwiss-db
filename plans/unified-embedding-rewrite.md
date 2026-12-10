@@ -11,7 +11,7 @@ design is not more useful than a plain folder structure; chunks become the prima
 - OK to rewrite the library approach of medwiss-db (not just extend it).
 - Chat is new (verified: no chat exists today).
 - AWMF pipeline core (extract → chunk → embed) is shared with
-  `~/Projekte/embeddings/Leitlinien/docs/plans/awmf-embedding-kb-plan.md` (P0–P3); its P6
+  `/mnt/data/bin/embeddings/Leitlinien/docs/plans/awmf-embedding-kb-plan.md` (P0–P3); its P6
   fold-in ships the AWMF half into pgvector first.
 
 ---
@@ -221,7 +221,7 @@ CREATE INDEX idx_chunks_fts      ON chunks USING GIN (search_vector);
 ## Relation to the AWMF plan
 
 - Shared: P0 (runtime/gates), P1 (extract), P2 (chunk), P3 (embed pass) — built once in
-  `~/Projekte/embeddings/Leitlinien/`, outputs consumed here.
+  `/mnt/data/bin/embeddings/Leitlinien/`, outputs consumed here.
 - AWMF plan P6 ships `awmf_chunks` + chunk-search endpoint first; this plan absorbs it in R1
   and generalizes to `chunks` in R2.
 - FAISS (AWMF plan P4) remains the standalone validation artifact; pgvector is the product

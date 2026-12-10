@@ -14,7 +14,7 @@ fold-in + R4-subset) — scoped to **AWMF only**; library re-embed (R2) and chat
   - `vectors.f32` — 594,079 × 2048 fp32, L2-normalized (MRL slice→normalize, Qwen3-Embedding-8B Q6_K)
   - `vector_ids.jsonl` — 594,079 ids, positionally aligned to vectors (verified 0 mismatches)
   - `meta.sqlite` — `pdfs` (1,886 rows) + `chunks` tables
-  - Location: `~/Projekte/embeddings/Leitlinien/data/`
+  - Location: `/mnt/data/bin/embeddings/Leitlinien/data/`
 - **medwiss-db state:**
   - alembic at `002` — no `chunks`/`awmf_documents` table yet
   - `knowledge_entries.embedding vector(1536)` IVFFLAT `lists=100` (unchanged — out of scope)
@@ -185,5 +185,5 @@ The two mechanisms stay visually and structurally separate: `/search` = entries 
 ## Relation to other plans
 - `plans/unified-embedding-rewrite.md` — parent vision; this delivers R1+R3+R4-subset (AWMF half).
   R2 (library) and R5 (chat) remain.
-- `~/Projekte/embeddings/Leitlinien/docs/plans/awmf-embedding-kb-plan.md` P6 — the fold-in this plan
+- `/mnt/data/bin/embeddings/Leitlinien/docs/plans/awmf-embedding-kb-plan.md` P6 — the fold-in this plan
   implements (corrected loader location + current 594,079 count).
