@@ -69,7 +69,7 @@ Application code is GNU AGPL-3.0 (`LICENSE`), the same license as Odysseus. Ther
 │   │                  KI Pipeline                              │ │
 │   │  ┌───────┐  ┌──────────────┐  ┌─────────────┐         │ │
 │   │  │  OCR  │  │  Summarize   │  │  Remote OCR │         │ │
-│   │  │Tesseract│  │   LLM      │  │ glm-4.6v    │         │ │
+│   │  │Tesseract│  │   LLM      │  │ deepseek/deepseek-v4.1-flash    │         │ │
 │   │  └───────┘  └──────────────┘  └─────────────┘         │ │
 │   └──────────────────────────────────────────────────────────┘ │
 └──────────────────────────┬──────────────────────────────────────┘
@@ -89,7 +89,7 @@ Application code is GNU AGPL-3.0 (`LICENSE`), the same license as Odysseus. Ther
 |----------|------------|---------|
 | **Database** | PostgreSQL 15 + pgvector | Index of source files, tags, and guideline chunks |
 | **Backend** | FastAPI + SQLAlchemy | REST API |
-| **OCR** | Tesseract (pytesseract) + OpenRouter glm-4.6v | On-demand image/PDF text extraction |
+| **OCR** | Tesseract (pytesseract) + OpenRouter deepseek/deepseek-v4.1-flash | On-demand image/PDF text extraction |
 | **AI** | Llamaserver (local LLM) + OpenRouter | Summarization, RAG |
 | **Frontend** | SvelteKit + TypeScript | Web UI |
 | **UI types from API** | `./scripts/gen-api.sh` | FastAPI OpenAPI → `contracts/api/openapi.json` + `ui/src/lib/api-types.d.ts` |
@@ -133,7 +133,7 @@ medwiss-db/
 ├── pipeline/                    # KI Pipeline modules
 │   ├── ocr.py                  # Tesseract OCR (local backend)
 │   ├── ocr_backend.py          # Ordered-try OCR seam (tesseract / openrouter-vision)
-│   ├── remote_ocr.py           # OpenRouter vision OCR (glm-4.6v)
+│   ├── remote_ocr.py           # OpenRouter vision OCR (deepseek/deepseek-v4.1-flash)
 │   ├── orchestrator.py          # On-demand extract_text + summarize_file
 │   ├── batch_processor.py       # Single-file process_file + calculate_file_hash
 │   ├── classification_resolver.py # LLM output resolution
@@ -371,8 +371,8 @@ Input File (image/audio/text)
     │         no extract)
     ▼
 ┌─────────────────┐
-│  OCR (on-demand)│  tesseract local / glm-4.6v remote
-│Tesseract/glm-4.6v│  (summarize / /pipeline/process-file only)
+│  OCR (on-demand)│  tesseract local / deepseek/deepseek-v4.1-flash remote
+│Tesseract/deepseek/deepseek-v4.1-flash│  (summarize / /pipeline/process-file only)
 └─────────────────┘
          │
          ▼
@@ -395,7 +395,7 @@ order.
 
 | Type | Extension | Extraction (on-demand) |
 |------|----------|----------|
-| Image | PNG, JPG, PDF | `tesseract` (local) / `openrouter-vision` (glm-4.6v) |
+| Image | PNG, JPG, PDF | `tesseract` (local) / `openrouter-vision` (deepseek/deepseek-v4.1-flash) |
 | Audio | MP3, WAV, M4A | none — link-only playable entries (whisper removed) |
 | Text | TXT, MD | Direct |
 
@@ -541,7 +541,7 @@ viewing/copying.
 1. Open a file-backed entry (detail page or gallery overlay)
 2. Click **"Transkribieren"** in the FileViewer action bar
 3. Optionally pick an **OCR-Motor** in the modal dropdown
-   (Automatisch = OCR_BACKENDS order / Tesseract lokal / glm-4.6v OpenRouter)
+   (Automatisch = OCR_BACKENDS order / Tesseract lokal / deepseek/deepseek-v4.1-flash OpenRouter)
 4. Click **Transkribieren** to run extraction; the raw text is shown for copying
 5. Copy the text (or close) — nothing is written to the entry
 
@@ -636,8 +636,8 @@ unused `users` table.
 | `CHUNK_SEARCH_MODE` | embed | `embed` = sidecar vectors (local). `keyword` = tsvector over `chunks.search_vector` (VPS). |
 | `API_VERSION` | v1 | API prefix segment — routes mount at `/api/{API_VERSION}` |
 | `VITE_DISABLE_LEITLINIEN` | (unset) | Legacy. The Leitlinien page is now enabled on the VPS build (keyword chunk search); do not set this flag anymore. |
-| `OCR_BACKENDS` | `[]` | Ordered, comma-separated OCR backends (on-demand image/PDF extraction): `tesseract` (local), `openrouter-vision` (glm-4.6v via `OPENROUTER_API_KEY`). Empty = OCR unavailable. tux and VPS both `tesseract,openrouter-vision` (VPS unit PATH: tesseract5 deu+eng + poppler-utils; venv needs pymupdf ≥1.24.14 for cp313 — keep it in pyproject/uv.lock). |
-| `OPENROUTER_VISION_MODEL` | `z-ai/glm-4.6v` | Vision model for the `openrouter-vision` backend. |
+| `OCR_BACKENDS` | `[]` | Ordered, comma-separated OCR backends (on-demand image/PDF extraction): `tesseract` (local), `openrouter-vision` (deepseek/deepseek-v4.1-flash via `OPENROUTER_API_KEY`). Empty = OCR unavailable. tux and VPS both `tesseract,openrouter-vision` (VPS unit PATH: tesseract5 deu+eng + poppler-utils; venv needs pymupdf ≥1.24.14 for cp313 — keep it in pyproject/uv.lock). |
+| `OPENROUTER_VISION_MODEL` | `deepseek/deepseek-v4.1-flash` | Vision model for the `openrouter-vision` backend. |
 | `OCR_REMOTE_TIMEOUT_SECONDS` | 300 | Read timeout for remote OCR (covers multi-page PDFs). |
 | `OCR_MAX_PAGES` | 30 | Page cap per remote call; >30-page PDFs are chunked. |
 

@@ -16,11 +16,11 @@
   let error = $state<string | null>(null);
   let copied = $state(false);
 
-  // OCR engine override. null = Auto (OCR_BACKENDS order: Tesseract → glm-4.6v).
+  // OCR engine override. null = Auto (OCR_BACKENDS order: Tesseract → DeepSeek Flash).
   const backends = [
-    { id: '', label: 'Automatisch', hint: 'Tesseract, dann glm-4.6v bei Fehler' },
+    { id: '', label: 'Automatisch', hint: 'Tesseract, dann DeepSeek Flash bei Fehler' },
     { id: 'tesseract', label: 'Tesseract (lokal)', hint: 'Schnell, offline' },
-    { id: 'openrouter-vision', label: 'glm-4.6v (OpenRouter)', hint: 'Genauer bei Scans' }
+    { id: 'openrouter-vision', label: 'DeepSeek Flash (OpenRouter)', hint: 'Genauer bei Scans' }
   ];
   let selectedBackend = $state('');
 

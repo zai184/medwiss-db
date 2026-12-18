@@ -1,6 +1,6 @@
 """OpenRouter vision OCR client (image/PDF → text) for the on-demand seam.
 
-Sends each page/image to a vision model (default `z-ai/glm-4.6v`) via
+Sends each page/image to a vision model (default `deepseek/deepseek-v4.1-flash`) via
 OpenRouter chat-completions using the existing OPENROUTER_API_KEY — no extra
 provider or key. PDFs are rasterized page-by-page with pymupdf (pure wheel,
 no poppler) via a generator so a many-page PDF never materializes a full page
@@ -95,7 +95,7 @@ def _pdf_page_generator(path: Path, dpi: int = _DEFAULT_DPI) -> Iterator[bytes]:
 
 
 def openrouter_vision_extract(path: Path) -> str:
-    """Extract text via a vision model (default glm-4.6v), page by page.
+    """Extract text via a vision model (default deepseek/deepseek-v4.1-flash), page by page.
 
     Raises _BackendUnavailable if OPENROUTER_API_KEY is unset or the remote
     rejects deterministically; runtime failures on other 4xx.

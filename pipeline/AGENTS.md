@@ -17,7 +17,7 @@ pipeline/
 ├── orchestrator.py      # extract_text dispatch + summarize_file (on-demand)
 ├── ocr.py              # Tesseract OCR for images (one backend)
 ├── ocr_backend.py      # ordered-try seam over OCR backends (OCR_BACKENDS)
-├── remote_ocr.py       # OpenRouter vision client (glm-4.6v)
+├── remote_ocr.py       # OpenRouter vision client (deepseek/deepseek-v4.1-flash)
 ├── batch_processor.py  # single-file process_file + calculate_file_hash only
 └── prompts/
     └── summarize/      # Summarization skill prompts (studie, leitlinie, screenshot, standard)
@@ -27,7 +27,7 @@ pipeline/
 
 | Task | Module | Notes |
 |------|--------|-------|
-| Image/PDF → Text | `ocr.py` (+ remote backends) | Tesseract local; OpenRouter glm-4.6v remote |
+| Image/PDF → Text | `ocr.py` (+ remote backends) | Tesseract local; OpenRouter DeepSeek Flash remote |
 | Text file → Text | `orchestrator.extract_text` | direct read |
 | File hashing | `batch_processor.calculate_file_hash` | SHA-256, used by sync/entry-service |
 

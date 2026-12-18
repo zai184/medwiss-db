@@ -322,6 +322,6 @@ class TestOcrBackendsConfig:
         from api.config import Settings
 
         s = Settings()
-        assert s.openrouter_vision_model == "z-ai/glm-4.6v"
+        assert s.openrouter_vision_model == "deepseek/deepseek-v4.1-flash"
         assert s.ocr_remote_timeout_seconds == 300
         assert s.ocr_max_pages == 30

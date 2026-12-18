@@ -49,10 +49,10 @@ class Settings(BaseSettings):
     # ingest. OCR_BACKENDS is an ordered, comma-separated list of backend
     # names tried in order; empty list == OCR unavailable (extract raises).
     #   tesseract         — local, needs tesseract+poppler (tux only)
-    #   openrouter-vision — glm-4.6v vision via OpenRouter (remote, needs
+    #   openrouter-vision — DeepSeek Flash vision via OpenRouter (remote, needs
     #                       OPENROUTER_API_KEY) — no separate OCR provider.
     ocr_backends: Annotated[list[str], NoDecode] = []
-    openrouter_vision_model: str = "z-ai/glm-4.6v"
+    openrouter_vision_model: str = "deepseek/deepseek-v4.1-flash"
     # Timeouts / guards for remote OCR
     ocr_remote_timeout_seconds: int = 300
     ocr_max_pages: int = 30

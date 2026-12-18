@@ -1,4 +1,10 @@
 ## [Unreleased] - 2026-11-19 15-47
+### Changed (2026-12-18 12-00)
+- **OCR vision model default → OpenRouter `deepseek/deepseek-v4.1-flash`**
+  (replaces `z-ai/glm-4.6v`). Updated `api/config.py`, `pipeline/remote_ocr.py`
+  docs, OCR picker labels, tests, `.env` and AGENTS/README references. Pipeline
+  tests: 44 passed; UI svelte-check clean. LOC added ~45, total ~98,800.
+
 ### Changed (2026-12-10 18-50)
 - **AWMF chunk source moved off `/home`.** `~/Projekte/embeddings` (12 GB, mostly
   `Leitlinien/data`: `chunks.jsonl`, `vectors.f32`, `index.faiss`, `meta.sqlite`) is now

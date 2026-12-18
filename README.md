@@ -90,7 +90,7 @@ Currently:
 | Database | PostgreSQL 15 + pgvector |
 | Backend | FastAPI + SQLAlchemy |
 | Frontend | SvelteKit + TypeScript |
-| OCR | Tesseract / OpenRouter glm-4.6v |
+| OCR | Tesseract / OpenRouter DeepSeek Flash |
 | AI | Llamaserver (local) + OpenRouter |
 | Package Manager | bun |
 
