@@ -24,17 +24,24 @@ DRY=""
 
 [ "${1:-}" = "--dry-run" ] && DRY="--dry-run"
 
+# .git-revision claims HEAD — refuse to ship anything else.
+if [ -z "$DRY" ] && [ -n "$(git status --porcelain)" ]; then
+  echo "ERROR: working tree not clean. Commit or stash first." >&2
+  exit 1
+fi
+
 SHA="$(git rev-parse HEAD)"
 echo "=== medwiss deploy $(date +%Y%m%d_%H%M%S) sha=$SHA ==="
 
-# Slice 2 — app tree (never .env; never pip)
-rsync -a $DRY -e "$RSH" --rsync-path="$RP" \
+# Slice 2 — app tree (never .env; never pip). --delete on code dirs only;
+# excluded files are kept, and data/ also holds files created on the VPS.
+rsync -a $DRY --delete -e "$RSH" --rsync-path="$RP" \
   --exclude '.venv' --exclude '__pycache__' --exclude '.env' \
   "$APP/api/" "$DEST/api/"
-rsync -a $DRY -e "$RSH" --rsync-path="$RP" --exclude '__pycache__' "$APP/search/"   "$DEST/search/"
-rsync -a $DRY -e "$RSH" --rsync-path="$RP" --exclude '__pycache__' "$APP/pipeline/" "$DEST/pipeline/"
-rsync -a $DRY -e "$RSH" --rsync-path="$RP" --exclude '__pycache__' "$APP/config/"   "$DEST/config/"
-rsync -a $DRY -e "$RSH" --rsync-path="$RP" --exclude '__pycache__' "$APP/database/" "$DEST/database/"
+rsync -a $DRY --delete -e "$RSH" --rsync-path="$RP" --exclude '__pycache__' "$APP/search/"   "$DEST/search/"
+rsync -a $DRY --delete -e "$RSH" --rsync-path="$RP" --exclude '__pycache__' "$APP/pipeline/" "$DEST/pipeline/"
+rsync -a $DRY --delete -e "$RSH" --rsync-path="$RP" --exclude '__pycache__' "$APP/config/"   "$DEST/config/"
+rsync -a $DRY --delete -e "$RSH" --rsync-path="$RP" --exclude '__pycache__' "$APP/database/" "$DEST/database/"
 rsync -a $DRY -e "$RSH" --rsync-path="$RP" --exclude 'ddi/ddinter_*.csv' --exclude 'ddi/basg_*.csv' "$APP/data/" "$DEST/data/"
 rsync -a $DRY -e "$RSH" --rsync-path="$RP" "$APP/pyproject.toml" "$APP/uv.lock" "$APP/CHANGELOG.md" "$DEST"
 
@@ -55,5 +62,19 @@ if [ -z "$DRY" ]; then
 
   # Slice 5 — restart + active check (no UI checks; boss verifies the app)
   $RSH "$HOST" 'sudo systemctl restart medwiss-api medwiss-web && systemctl is-active medwiss-api medwiss-web postgresql'
+
+  # is-active right after a restart also passes for a unit that then crashes.
+  HEALTH_URL="https://$($RSH -G "$HOST" | awk '/^hostname /{print $2}'):8040/healthz"
+  HEALTH=""
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
+    sleep 2
+    HEALTH="$(curl -kfsS --max-time 5 "$HEALTH_URL" 2>/dev/null || true)"
+    [[ "$HEALTH" == *'"ok":true'*"$SHA"* ]] && break
+  done
+  if [[ "$HEALTH" != *'"ok":true'*"$SHA"* ]]; then
+    echo "ERROR: health check failed or old revision live: ${HEALTH:-no answer}" >&2
+    exit 1
+  fi
+  echo "healthy: $HEALTH"
 fi
 echo "=== done (sha=$SHA) ==="

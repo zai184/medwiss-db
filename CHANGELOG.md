@@ -1,4 +1,8 @@
 ## [Unreleased] - 2026-11-19 15-47
+### Fixed (2026-12-22 18-30)
+- **`scripts/deploy-vps.sh`**: refuses a dirty tree, removes deleted files from the
+  code directories on the server, and fails unless `/healthz` reports the deployed commit.
+
 ### Changed (2026-12-18 12-00)
 - **OCR vision model default → OpenRouter `deepseek/deepseek-v4.1-flash`**
   (replaces `z-ai/glm-4.6v`). Updated `api/config.py`, `pipeline/remote_ocr.py`
