@@ -1,4 +1,8 @@
 ## [Unreleased] - 2026-11-19 15-47
+### Changed (2026-12-27 00-30)
+- **Dependencies updated** within their current major versions. Known advisories drop from
+  13 to 6 (web) and from 2 to 1 (API). Four of the remaining web advisories need SvelteKit 3;
+  the Pillow advisory has no fixed release yet.
 ### Security (2026-12-26 17-00)
 - **Dev server**: `start.sh` binds the frontend to 127.0.0.1 (was all interfaces), and Vite
   5 → 6.4.6 fixes remote code execution on network-exposed dev servers (GHSA-p4f5-76q4-ffq7).
