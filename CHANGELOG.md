@@ -1,4 +1,8 @@
 ## [Unreleased] - 2026-11-19 15-47
+### Security (2026-12-26 17-00)
+- **Dev server**: `start.sh` binds the frontend to 127.0.0.1 (was all interfaces), and Vite
+  5 → 6.4.6 fixes remote code execution on network-exposed dev servers (GHSA-p4f5-76q4-ffq7).
+  The dev UI is no longer reachable from mesh devices.
 ### Fixed (2026-12-22 18-30)
 - **`scripts/deploy-vps.sh`**: refuses a dirty tree, removes deleted files from the
   code directories on the server, and fails unless `/healthz` reports the deployed commit.

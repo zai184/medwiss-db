@@ -14,7 +14,7 @@
   "devDependencies": {
     "@sveltejs/adapter-static": "^3.0.10",
     "@sveltejs/kit": "^2.70.3",
-    "@sveltejs/vite-plugin-svelte": "^4.0.4",
+    "@sveltejs/vite-plugin-svelte": "^5.1.1",
     "@tailwindcss/postcss": "^4.3.4",
     "autoprefixer": "^10.6.2",
     "bun-types": "^1.4.4",
@@ -24,7 +24,7 @@
     "svelte-check": "^4.7.8",
     "tailwindcss": "^4.3.4",
     "typescript": "^5.9.3",
-    "vite": "^5.4.21"
+    "vite": "^6.4.6"
   },
   "dependencies": {
     "@whoicd/icd11ect": "^1.8.0",

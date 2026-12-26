@@ -204,7 +204,7 @@ bun install
 # Start frontend
 print_info "Starting SvelteKit frontend..."
 free_port 5175
-bun run dev --host &
+bun run dev --host 127.0.0.1 &
 wait_for_health "http://localhost:5175" "Frontend" 60 || exit 1
 
 # Open the site in the default browser
