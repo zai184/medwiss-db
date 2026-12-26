@@ -76,5 +76,20 @@ if [ -z "$DRY" ]; then
     exit 1
   fi
   echo "healthy: $HEALTH"
+
+  # /healthz only covers the web server. This call goes through it to the API and
+  # the database; the API needs several seconds to start.
+  API_URL="${HEALTH_URL%/healthz}/api/v1/stats/overview"
+  API_OK=""
+  for _ in {1..30}; do
+    if curl -kfsS --max-time 5 -o /dev/null "$API_URL" 2>/dev/null; then API_OK=1; break; fi
+    sleep 2
+  done
+  if [ -z "$API_OK" ]; then
+    echo "ERROR: web server is up but the API does not answer: $API_URL" >&2
+    echo "Check: journalctl -u medwiss-api" >&2
+    exit 1
+  fi
+  echo "API healthy: $API_URL"
 fi
 echo "=== done (sha=$SHA) ==="

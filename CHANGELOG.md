@@ -1,4 +1,7 @@
 ## [Unreleased] - 2026-11-19 15-47
+### Fixed (2026-12-27 01-15)
+- **`scripts/deploy-vps.sh`** also waits for the API and its database to answer, and fails
+  if they do not. `/healthz` only covers the web server.
 ### Changed (2026-12-27 00-30)
 - **Dependencies updated** within their current major versions. Known advisories drop from
   13 to 6 (web) and from 2 to 1 (API). Four of the remaining web advisories need SvelteKit 3;
