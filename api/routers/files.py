@@ -12,7 +12,12 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from api.database import get_db
-from api.services.file_sync import FileSyncService
+from api.services.file_sync import (
+    FileSyncService,
+    SyncAlreadyRunning,
+    exclusive_sync,
+    split_deletable,
+)
 from api.services.hierarchy_labels import CATEGORY_LABELS
 from config import (
     load_sources,
@@ -85,7 +90,7 @@ class FileInfoResponse(BaseModel):
 
 
 @router.get("/entries/{entry_id}/view")
-async def view_file(
+def view_file(
     entry_id: int,
     db: Session = Depends(get_db),
 ):
@@ -137,7 +142,7 @@ async def view_file(
 
 
 @router.get("/chunks/{chunk_id}/view")
-async def view_chunk_file(
+def view_chunk_file(
     chunk_id: int,
     db: Session = Depends(get_db),
 ):
@@ -170,7 +175,7 @@ async def view_chunk_file(
 
 
 @router.get("/entries/{entry_id}/download")
-async def download_file(
+def download_file(
     entry_id: int,
     db: Session = Depends(get_db),
 ):
@@ -222,7 +227,7 @@ async def download_file(
 
 
 @router.get("/entries/{entry_id}/info", response_model=FileInfoResponse)
-async def get_file_info(
+def get_file_info(
     entry_id: int,
     db: Session = Depends(get_db),
 ):
@@ -313,7 +318,7 @@ class SyncTriggerResponse(BaseModel):
 
 
 @router.get("/admin/sync-status", response_model=SyncStatusResponse)
-async def get_sync_status(
+def get_sync_status(
     db: Session = Depends(get_db),
 ):
     """Get file synchronization status — cheap enough for 10 s UI polling.
@@ -357,7 +362,7 @@ async def get_sync_status(
 
 
 @router.post("/admin/sync", response_model=SyncTriggerResponse)
-async def trigger_manual_sync(
+def trigger_manual_sync(
     db: Session = Depends(get_db),
 ):
     """Trigger manual file synchronization (admin only).
@@ -384,7 +389,7 @@ async def trigger_manual_sync(
         if result.errors:
             return SyncTriggerResponse(
                 success=False,
-                message=f"Sync completed with {len(result.errors)} errors",
+                message=f"Sync mit {len(result.errors)} Fehlern: " + "; ".join(result.errors[:3]),
                 changes_detected=changes_detected,
             )
 
@@ -404,7 +409,7 @@ async def trigger_manual_sync(
 
 
 @router.post("/sync", response_model=SyncTriggerResponse)
-async def trigger_lightweight_sync(
+def trigger_lightweight_sync(
     db: Session = Depends(get_db),
 ):
     """Lightweight file sync — link new files without running AI pipeline.
@@ -415,6 +420,15 @@ async def trigger_lightweight_sync(
 
     Safe for any user to trigger. For full AI processing, use Admin sync.
     """
+    try:
+        return _link_new_files(db)
+    except SyncAlreadyRunning as e:
+        return SyncTriggerResponse(success=False, message=str(e), changes_detected={})
+
+
+@exclusive_sync()
+def _link_new_files(db: Session) -> SyncTriggerResponse:
+    """Link untracked files and drop entries whose file is gone."""
     from pathlib import Path
     from config import load_sources, _resolve_content_path
     from api.services.hierarchy_labels import apply_hierarchy_labels, find_source_for_file
@@ -469,16 +483,17 @@ async def trigger_lightweight_sync(
                 except Exception as e:
                     errors.append(f"{file_path.name}: {e}")
 
-    deleted = 0
     live_entries = (
         db.query(KnowledgeEntry)
         .filter(KnowledgeEntry.source_path.isnot(None))
         .all()
     )
-    for entry in live_entries:
-        if not Path(entry.source_path).exists():
-            db.delete(entry)
-            deleted += 1
+    deletable, kept = split_deletable(
+        entry for entry in live_entries if not Path(entry.source_path).exists()
+    )
+    for entry in deletable:
+        db.delete(entry)
+    deleted = len(deletable)
 
     if imported > 0 or deleted > 0:
         try:
@@ -499,9 +514,11 @@ async def trigger_lightweight_sync(
     msg = ", ".join(parts) if parts else "Keine Änderungen"
     if errors:
         msg += f" ({len(errors)} Fehler)"
+    if kept:
+        msg += "; " + "; ".join(kept)
 
     return SyncTriggerResponse(
-        success=len(errors) == 0,
+        success=not errors and not kept,
         message=msg,
         changes_detected={"new_files": imported, "modified_files": 0, "deleted_entries": deleted, "imported": imported, "updated": 0, "deleted": deleted},
     )

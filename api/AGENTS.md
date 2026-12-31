@@ -16,7 +16,7 @@ api/
 └── routers/
     ├── entries.py       # CRUD + tag-suggestions
     ├── classifications.py # /fachgebiete, /diagnosen, /symptome, /dokumenttypen, /ordner-labels, resolve-labels, pending-review
-    ├── search.py        # /search keyword+filters, /search/chunks, /search/chunks/rag
+    ├── search.py        # /search keyword+filters, /search/chunks, /search/chunks/rag (plain `def`: blocking work must not run in `async def`)
     ├── stats.py         # /stats/overview, /by-category, /by-fach, /by-diagnose, /recent
     ├── pipeline.py      # /pipeline/process-file (single file)
     ├── files.py         # /files view/download/info, /files/sync, admin sync-status

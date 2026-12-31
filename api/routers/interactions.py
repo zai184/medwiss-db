@@ -63,7 +63,7 @@ def _load() -> tuple[dict[str, str], dict[str, list[str]], dict[tuple[str, str],
 
 
 @router.get("/interactions", response_model=InteractionResponse)
-async def get_interactions(
+def get_interactions(
     drugs: str = Query(..., description="Comma-separated drug names (brand or INN)"),
 ) -> InteractionResponse:
     """Look up pair interactions for the given drugs; unknown names are returned."""

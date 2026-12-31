@@ -32,13 +32,13 @@ def _handle_value_error(e: ValueError) -> HTTPException:
 
 
 @router.get("/dokumenttypen", response_model=list[str])
-async def get_dokumenttypen(db: Session = Depends(get_db)):
+def get_dokumenttypen(db: Session = Depends(get_db)):
     """Get all distinct dokumenttyp values from entries."""
     return _get_service(db).get_dokumenttypen()
 
 
 @router.get("", response_model=EntryListResponse)
-async def list_entries(
+def list_entries(
     limit: int = Query(20, ge=1, le=10000, description="Number of entries to return"),
     offset: int = Query(0, ge=0, description="Number of entries to skip"),
     dokumenttyp: list[str] = Query(default=[], description="Filter by dokumenttyp (can be specified multiple times)"),
@@ -63,7 +63,7 @@ async def list_entries(
 
 
 @router.get("/{entry_id}/tag-suggestions", response_model=EntryTagSuggestionsResponse)
-async def get_entry_tag_suggestions(entry_id: int, db: Session = Depends(get_db)):
+def get_entry_tag_suggestions(entry_id: int, db: Session = Depends(get_db)):
     """Get folder-path Fachgebiet suggestions for an entry."""
     try:
         return _get_service(db).get_tag_suggestions(entry_id)
@@ -75,7 +75,7 @@ async def get_entry_tag_suggestions(entry_id: int, db: Session = Depends(get_db)
     "/{entry_id}/tag-suggestions/apply",
     response_model=EntryTagSuggestionsResponse,
 )
-async def apply_entry_tag_suggestions(
+def apply_entry_tag_suggestions(
     entry_id: int,
     db: Session = Depends(get_db),
 ):
@@ -88,7 +88,7 @@ async def apply_entry_tag_suggestions(
 
 
 @router.get("/{entry_id}", response_model=EntryResponse)
-async def get_entry(entry_id: int, db: Session = Depends(get_db)):
+def get_entry(entry_id: int, db: Session = Depends(get_db)):
     """Get a single knowledge entry by ID."""
     try:
         return _get_service(db).get_entry(entry_id)
@@ -97,7 +97,7 @@ async def get_entry(entry_id: int, db: Session = Depends(get_db)):
 
 
 @router.post("", response_model=EntryResponse, status_code=status.HTTP_201_CREATED)
-async def create_entry(
+def create_entry(
     entry_data: EntryCreate,
     db: Session = Depends(get_db),
 ):
@@ -106,7 +106,7 @@ async def create_entry(
 
 
 @router.put("/{entry_id}", response_model=EntryResponse)
-async def update_entry(
+def update_entry(
     entry_id: int,
     entry_data: EntryUpdate,
     db: Session = Depends(get_db),
@@ -119,7 +119,7 @@ async def update_entry(
 
 
 @router.delete("/{entry_id}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_entry(
+def delete_entry(
     entry_id: int,
     db: Session = Depends(get_db),
 ):

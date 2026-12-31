@@ -43,7 +43,7 @@ def _to_result_item(item: dict) -> SearchResultItem:
 
 
 @router.get("", response_model=SearchResponse)
-async def search(
+def search(
     q: str = Query("", description="Search query string (optional when filters are set)"),
     limit: int = Query(20, ge=1, le=100, description="Number of results to return"),
     offset: int = Query(0, ge=0, description="Number of results to skip"),
@@ -89,7 +89,7 @@ async def search(
 
 
 @router.get("/chunks", response_model=ChunkSearchResponse)
-async def search_chunks_endpoint(
+def search_chunks_endpoint(
     q: str = Query(..., min_length=1, description="Search query string (German)"),
     limit: int = Query(20, ge=1, le=50, description="Number of results to return"),
     offset: int = Query(0, ge=0, description="Number of results to skip"),
@@ -113,7 +113,7 @@ async def search_chunks_endpoint(
 
 
 @router.get("/chunks/rag", response_model=RagResponse)
-async def rag_chunks_endpoint(
+def rag_chunks_endpoint(
     q: str = Query(..., min_length=1, description="Question to answer (German)"),
     top_k: int = Query(6, ge=1, le=10, description="Number of passages fed to the model"),
     db: Session = Depends(get_db),

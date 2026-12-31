@@ -16,7 +16,7 @@ import logging
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Optional, Set
+from typing import Optional
 
 from watchdog.observers import Observer
 from watchdog.events import (
@@ -71,24 +71,6 @@ class SourceFolderEventHandler(FileSystemEventHandler):
     own database session.
     """
 
-    def __init__(self):
-        super().__init__()
-        self._processed_files: Set[str] = set()
-
-    def _should_process(self, file_path: Path) -> bool:
-        """Skip files processed within the last few seconds (event storms)."""
-        file_id = str(file_path.resolve())
-        if file_id in self._processed_files:
-            logger.debug(f"Recently processed, skipping: {file_path}")
-            return False
-        return True
-
-    def _mark_processed(self, file_path: Path) -> None:
-        file_id = str(file_path.resolve())
-        self._processed_files.add(file_id)
-        if len(self._processed_files) > 1000:
-            self._processed_files = set(list(self._processed_files)[-500:])
-
     # -- event plumbing ---------------------------------------------------
 
     def on_created(self, event: FileCreatedEvent) -> None:
@@ -96,8 +78,6 @@ class SourceFolderEventHandler(FileSystemEventHandler):
             return
         file_path = Path(event.src_path)
         if not _is_supported_file(file_path):
-            return
-        if not self._should_process(file_path):
             return
         logger.info(f"File created in source folder: {file_path}")
         self._upsert(file_path)
@@ -163,7 +143,6 @@ class SourceFolderEventHandler(FileSystemEventHandler):
                 created = sync_service.sync_new_file(file_path)
                 if created:
                     logger.info(f"Created entry {created.id} for {file_path}")
-                    self._mark_processed(file_path)
                 else:
                     logger.error(f"Failed to sync new file: {file_path}")
         except Exception as e:

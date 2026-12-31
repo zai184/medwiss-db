@@ -137,7 +137,7 @@ def parse_medlinks(path: Path = MEDLINKS_PATH) -> list[Section]:
 
 
 @router.get("/references")
-async def get_references() -> list[Section]:
+def get_references() -> list[Section]:
     """Return medical resource links parsed live from medlinks.txt."""
     try:
         return parse_medlinks()
@@ -185,7 +185,7 @@ def parse_calculators(path: Path = CALCULATORS_PATH) -> list[Calculator]:
 
 
 @router.get("/calculators")
-async def get_calculators() -> list[Calculator]:
+def get_calculators() -> list[Calculator]:
     """Return curated calculator deep links parsed live from calculators.txt."""
     try:
         return parse_calculators()

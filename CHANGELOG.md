@@ -1,4 +1,10 @@
 ## [Unreleased] - 2026-11-19 15-47
+### Fixed (2026-12-31 17-20)
+- **Entries survive an unavailable source folder**: when a folder is missing or empty (e.g. disk
+  not mounted), sync keeps its entries and manual tags and names the folder in the result.
+- **The app stays responsive during slow requests** such as Leitlinien search or OCR uploads.
+- **Only one sync runs at a time**, and a file added during a sync no longer gets two entries.
+- **Restored files** are indexed again without restarting the API. LOC added ~345, total ~99,200.
 ### Fixed (2026-12-31 16-30)
 - **Renamed files**: the entry title now follows the new filename. Titles edited by hand are kept.
 ### Changed (2026-12-31 16-30)

@@ -22,7 +22,7 @@ router = APIRouter(prefix="/pipeline", tags=["pipeline"])
 
 
 @router.post("/process-file", response_model=PipelineResult)
-async def process_uploaded_file(
+def process_uploaded_file(
     file: UploadFile = File(..., description="Medical document to process"),
 ):
     """Process an uploaded medical document.

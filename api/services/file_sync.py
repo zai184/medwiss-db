@@ -13,6 +13,9 @@ The content root is the canonical Medizin tree (see config.get_content_root).
 """
 
 import logging
+import threading
+from collections.abc import Iterable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List, Optional, Tuple, Union
@@ -22,6 +25,7 @@ from sqlalchemy.orm import Session
 from config import (
     SourceConfig,
     _resolve_content_path,
+    get_content_root,
     load_sources,
 )
 from database.models import KnowledgeEntry
@@ -73,6 +77,67 @@ EXTRACTION_DEPENDENT_SUFFIXES = {
 def _title_from_path(path: Path) -> str:
     """Derive the automatic entry title from a filename."""
     return path.stem.replace("_", " ").replace("-", " ").title()[:500]
+
+
+class SyncAlreadyRunning(RuntimeError):
+    """Raised when a sync starts while another one is still working."""
+
+
+_sync_lock = threading.Lock()
+
+
+@contextmanager
+def exclusive_sync() -> Iterator[None]:
+    """Allow one sync at a time. ``source_path`` has no unique constraint, so
+    overlapping syncs could create duplicate entries."""
+    if not _sync_lock.acquire(blocking=False):
+        raise SyncAlreadyRunning("Synchronisierung läuft bereits")
+    try:
+        yield
+    finally:
+        _sync_lock.release()
+
+
+def _is_indexable(path: Path) -> bool:
+    """True for a supported file outside dot-directories (OS metadata, temp files)."""
+    return (
+        path.suffix.lower() in SUPPORTED_EXTENSIONS
+        and not any(part.startswith(".") for part in path.parts)
+        and path.is_file()
+    )
+
+
+def split_deletable(
+    missing: Iterable[KnowledgeEntry],
+) -> tuple[list[KnowledgeEntry], list[str]]:
+    """Split entries whose file is gone into deletable ones and kept-folder messages.
+
+    A source folder without any indexable file is treated as unavailable (disk
+    not mounted, folder moved), so its entries and their manual tags are kept.
+    The folder comes from the path, not from ``load_sources()``: an
+    auto-discovered folder drops out of that list when it vanishes.
+    """
+    root = get_content_root()
+    available: dict[str, bool] = {}
+    kept: dict[str, int] = {}
+    deletable: list[KnowledgeEntry] = []
+    for entry in missing:
+        path = Path(entry.source_path or "")
+        if path.is_relative_to(root):
+            folder = path.relative_to(root).parts[0]
+            if folder not in available:
+                available[folder] = any(map(_is_indexable, (root / folder).rglob("*")))
+        else:
+            folder = f"außerhalb von {root}"
+            available[folder] = False
+        if available[folder]:
+            deletable.append(entry)
+        else:
+            kept[folder] = kept.get(folder, 0) + 1
+    return deletable, [
+        f"{count} Einträge behalten: Quellordner {folder} fehlt oder ist leer"
+        for folder, count in kept.items()
+    ]
 
 
 @dataclass
@@ -201,11 +266,7 @@ class FileSyncService:
         for _, source_path in self._get_all_source_paths():
             try:
                 for path in source_path.rglob("*"):
-                    if not path.is_file():
-                        continue
-                    if any(part.startswith(".") for part in path.parts):
-                        continue
-                    if path.suffix.lower() not in SUPPORTED_EXTENSIONS:
+                    if not _is_indexable(path):
                         continue
                     try:
                         file_hashes[path] = calculate_file_hash(path)
@@ -523,10 +584,18 @@ class FileSyncService:
         If an entry with the same file hash points at a path that no longer
         exists on disk, this is treated as a rename: the existing entry (with
         its ID and manual tags) is moved to the new path instead of creating
-        a duplicate.
+        a duplicate. If the path already has an entry (the watcher was faster
+        than a running reconcile), that entry is updated.
         """
         path = Path(file_path)
         try:
+            existing = (
+                self.db.query(KnowledgeEntry)
+                .filter(KnowledgeEntry.source_path == str(path))
+                .first()
+            )
+            if existing:
+                return self.sync_modified_file(existing, path)
             # Rename adoption: same hash, stale source_path elsewhere.
             file_hash = calculate_file_hash(path)
             stale = (
@@ -610,6 +679,7 @@ class FileSyncService:
     # Full reconcile
     # ------------------------------------------------------------------
 
+    @exclusive_sync()
     def run_sync(self, dry_run: bool = False) -> SyncResult:
         """Run a full synchronization between filesystem and database.
 
@@ -617,13 +687,17 @@ class FileSyncService:
         - New files are ingested
         - Modified files are re-processed (content/hash/hierarchy only)
         - Renames (delete+create with matching hash) move the existing entry
-        - Deleted files result in deleted database entries
+        - Deleted files result in deleted database entries, unless their whole
+          source folder is unavailable (reported in ``errors``)
 
         Args:
             dry_run: If True, only detect changes without applying them.
 
         Returns:
             SyncResult with details of what was done.
+
+        Raises:
+            SyncAlreadyRunning: Another sync is still working.
         """
         logger.info(f"Starting full sync (dry_run={dry_run})...")
         sync_state.set_running(True)
@@ -677,6 +751,12 @@ class FileSyncService:
                     error_msg = f"Error updating {file_path}: {e}"
                     logger.error(error_msg, exc_info=True)
                     result.errors.append(error_msg)
+
+            # After rename pairing, so a renamed source folder still moves its entries.
+            changes.deleted_entries, kept = split_deletable(changes.deleted_entries)
+            for message in kept:
+                logger.warning(message)
+            result.errors.extend(kept)
 
             for entry in changes.deleted_entries:
                 try:
