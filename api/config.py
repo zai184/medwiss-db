@@ -22,7 +22,8 @@ class Settings(BaseSettings):
 
     # API
     api_version: str = "v1"
-    app_env: str = "development"
+    # Log every SQL statement (debugging only)
+    sql_echo: bool = False
 
     # CORS
     cors_origins: list[str] = ["http://localhost:5175", "http://localhost:3000"]

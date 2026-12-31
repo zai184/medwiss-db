@@ -70,6 +70,11 @@ EXTRACTION_DEPENDENT_SUFFIXES = {
     ".docx",
 }
 
+def _title_from_path(path: Path) -> str:
+    """Derive the automatic entry title from a filename."""
+    return path.stem.replace("_", " ").replace("-", " ").title()[:500]
+
+
 @dataclass
 class FileChangeSet:
     """Container for detected file changes.
@@ -347,7 +352,7 @@ class FileSyncService:
                     else extract_hierarchical_labels(path, *source_match)[1]
                 )
                 entry = KnowledgeEntry(
-                    titel=path.stem.replace("_", " ").replace("-", " ").title()[:500],
+                    titel=_title_from_path(path),
                     inhalt=(
                         f"# {path.stem}\n\nQuelle: {source.name}\n"
                         f"Pfad: {path}\n\n"
@@ -422,9 +427,6 @@ class FileSyncService:
         file_hash: str,
     ) -> KnowledgeEntry:
         """Create a knowledge entry from a pipeline result."""
-        titel = Path(processing_result.file_path).stem.replace("_", " ").replace("-", " ")
-        titel = titel.title()
-
         inhalt = processing_result.extracted_text or ""
         if not inhalt.strip():
             inhalt = f"[Kein Text extrahiert aus {Path(processing_result.file_path).name}]"
@@ -439,7 +441,7 @@ class FileSyncService:
             unterkategorie = CATEGORY_LABELS.get(source.category, source.category)
 
         entry = KnowledgeEntry(
-            titel=titel[:500],
+            titel=_title_from_path(Path(processing_result.file_path)),
             inhalt=inhalt,
             quelle=f"{source.category}: {source.name}",
             dokumenttyp=CATEGORY_LABELS.get(source.category, source.category),
@@ -570,7 +572,13 @@ class FileSyncService:
     def _move_entry(
         self, entry: KnowledgeEntry, new_path: Path, file_hash: str
     ) -> None:
-        """Point an existing entry at a renamed file; refresh folder-derived tags."""
+        """Point an existing entry at a renamed file; refresh folder-derived tags.
+
+        The title follows the filename only while it is still the automatic one;
+        manually edited titles are kept.
+        """
+        if entry.titel == _title_from_path(Path(entry.source_path)):
+            entry.titel = _title_from_path(new_path)
         entry.source_path = str(new_path)
         entry.file_hash = file_hash
         source_match = find_source_for_file(new_path)

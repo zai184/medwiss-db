@@ -1,5 +1,6 @@
 """Database setup with SQLAlchemy."""
 
+import logging
 from contextlib import contextmanager
 from typing import Generator
 
@@ -15,12 +16,16 @@ class Base(DeclarativeBase):
     pass
 
 
+# Logger level instead of create_engine(echo=True): echo adds its own handler,
+# which prints every statement twice next to the app's root handler.
+if settings.sql_echo:
+    logging.getLogger("sqlalchemy.engine").setLevel(logging.INFO)
+
 engine = create_engine(
     settings.database_url,
     pool_size=5,
     max_overflow=10,
     pool_pre_ping=True,
-    echo=settings.app_env == "development",
 )
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)

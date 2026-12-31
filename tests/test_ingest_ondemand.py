@@ -7,8 +7,10 @@ Pure routing test — stubs the DB session and source lookup; no live Postgres.
 from pathlib import Path
 from unittest.mock import MagicMock
 
+import pytest
 
 from config import SourceConfig
+from database.models import KnowledgeEntry
 from pipeline.batch_processor import BatchProcessor
 
 # A minimal but valid SourceConfig (see config/__init__.py).
@@ -84,6 +86,29 @@ def test_text_file_goes_through_processor(tmp_path, monkeypatch):
     f.write_text("# heading", encoding="utf-8")
     entry = svc.ingest_file(f)
     assert entry is not None
+
+
+@pytest.mark.parametrize(
+    ("titel", "expected"),
+    [
+        ("Periphere Facialiparese", "Periphere Facialisparese"),
+        ("Mein Titel", "Mein Titel"),
+    ],
+    ids=["automatic-follows-filename", "manual-kept"],
+)
+def test_rename_updates_only_automatic_title(tmp_path, monkeypatch, titel, expected):
+    from api.services import file_sync as fs
+
+    monkeypatch.setattr(fs, "find_source_for_file", lambda p: None)
+    new_path = tmp_path / "periphere-facialisparese.pdf"
+    entry = KnowledgeEntry(
+        titel=titel, source_path=str(tmp_path / "periphere-facialiparese.pdf")
+    )
+
+    _make_service()._move_entry(entry, new_path, "abc")
+
+    assert entry.titel == expected
+    assert entry.source_path == str(new_path)
 
 
 def test_extraction_dependent_does_not_require_ocr_backend(tmp_path, monkeypatch):

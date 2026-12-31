@@ -1,4 +1,9 @@
 ## [Unreleased] - 2026-11-19 15-47
+### Fixed (2026-12-31 16-30)
+- **Renamed files**: the entry title now follows the new filename. Titles edited by hand are kept.
+### Changed (2026-12-31 16-30)
+- **SQL logging is off by default**; set `SQL_ECHO=true` to log each statement (once, not twice).
+  `APP_ENV` had no other use and is removed. LOC added ~40, total ~98,900.
 ### Fixed (2026-12-27 01-15)
 - **`scripts/deploy-vps.sh`** also waits for the API and its database to answer, and fails
   if they do not. `/healthz` only covers the web server.
